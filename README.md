@@ -68,6 +68,7 @@ Audio decoding and playback are powered by the [Rockbox](https://www.rockbox.org
 - [Features](#features)
 - [Installation](#installation)
 - [Start the server](#start-the-server)
+- [One-Click Deploy](#one-click-deploy)
 - [Usage](#usage)
 - [Terminal UI](#terminal-ui)
 - [Web UI & Desktop](#web-ui--desktop)
@@ -264,6 +265,10 @@ music-player
 # terminal 2 — detects the daemon, acts as a client
 music-player scan
 ```
+
+## One-Click Deploy
+
+[![Deploy on RepoCloud](https://d16t0pc4846x52.cloudfront.net/deploylobe.svg)](https://repocloud.io/details/Music%20Player/)
 
 ## Usage
 

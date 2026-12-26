@@ -8,6 +8,29 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 This file starts at 0.2.1. For earlier releases see the
 [git tags](https://github.com/tsirysndr/music-player/tags).
 
+## [0.4.8] — 2026-12-26
+
+### Changed
+
+- Key detection now follows KeyFinder's method — the algorithm behind Mixxx's
+  KeyFinder plugin: the whole track is downmixed, low-passed and decimated,
+  projected onto a 72-band constant-Q chromagram, averaged, and matched against
+  the major and minor tone profiles by cosine similarity. On a 150-track test
+  set the result is identical to libKeyFinder for every file. The previous
+  correlation detector placed most of a library in F or A minor.
+- Decoding reads the whole file for the key; tempo and mood keep their
+  60-second window.
+- CI workflows run on FluentCI with PureScript modules; the unused Dagger
+  adapters are gone.
+- `rockbox-playback` 0.9.1.
+
+### Fixed
+
+- Keys guessed by the previous detector are recomputed once, on the next
+  start: a migration clears detected keys while keeping the ones read from file
+  tags, and both the daemon and the desktop app now spawn the background key
+  pass at boot, so the library re-keys itself at background pace.
+
 ## [0.4.7] — 2026-10-29
 
 ### Added

@@ -162,6 +162,7 @@ mod tests {
             sample_rate: 44_100.0,
             duration: 0.0,
             tags: Default::default(),
+            detected_key: None,
         };
         assert!(loudness(&empty).is_err());
     }
@@ -178,6 +179,7 @@ mod tests {
             sample_rate: 44_100.0,
             duration: 4.0,
             tags: Default::default(),
+            detected_key: None,
         };
         assert!(loudness(&silent).is_err());
     }
@@ -202,6 +204,7 @@ mod tests {
                 sample_rate: 44_100.0,
                 duration: 4.0,
                 tags: Default::default(),
+                detected_key: None,
             }
         };
 

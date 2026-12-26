@@ -14,6 +14,7 @@ mod decode;
 mod features;
 pub mod fingerprint;
 pub mod key;
+pub mod keyfinder;
 pub mod tags;
 mod waveform;
 

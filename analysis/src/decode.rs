@@ -34,6 +34,8 @@ pub struct Decoded {
     pub duration: f32,
     /// Key and tempo as the file states them, when it does.
     pub tags: crate::tags::Tags,
+    /// The key heard over the whole track, with its similarity score.
+    pub detected_key: Option<(crate::key::Key, f32)>,
 }
 
 /// How much audio the tempo and mood detectors get.
@@ -116,9 +118,12 @@ pub fn decode(bytes: &[u8], extension_hint: Option<&str>) -> Result<Decoded> {
         sample_rate,
         duration: 0.0,
         tags,
+        detected_key: None,
     };
 
     let mut buffer: Option<SampleBuffer<f32>> = None;
+
+    let mut keyfinder: Option<crate::keyfinder::KeyFinder> = None;
     let mut frames_seen: u64 = 0;
     let mut chunk_peak = 0.0f32;
     let mut chunk_len: u64 = 0;
@@ -162,6 +167,9 @@ pub fn decode(bytes: &[u8], extension_hint: Option<&str>) -> Result<Decoded> {
         // The loudness meter wants channels, so it gets the interleaved frames
         // untouched. Everything else works on the mono mixdown below.
         decoded.loudness_frames.extend_from_slice(samples);
+        keyfinder
+            .get_or_insert_with(|| crate::keyfinder::KeyFinder::new(spec.rate))
+            .feed(samples, channel_count);
 
         let chunk_frames = (sample_rate / CHUNKS_PER_SECOND).max(1.0) as u64;
         let window_start = window_start_frame(&claimed_duration, sample_rate);
@@ -197,6 +205,7 @@ pub fn decode(bytes: &[u8], extension_hint: Option<&str>) -> Result<Decoded> {
         return Err(Error::msg("nothing decoded"));
     }
 
+    decoded.detected_key = keyfinder.and_then(|k| k.finish());
     decoded.sample_rate = sample_rate;
     decoded.channels = channels.max(1);
     decoded.duration = frames_seen as f32 / sample_rate;

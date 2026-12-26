@@ -8245,6 +8245,7 @@ dependencies = [
  "base64 0.22.1",
  "ebur128",
  "oximedia-mir",
+ "realfft",
  "rusty-chromaprint",
  "serde",
  "serde_json",

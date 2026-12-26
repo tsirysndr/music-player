@@ -252,6 +252,7 @@ async fn auto_scan_music_library(db: Database) {
     // identification that follows it talks to the network, and neither is
     // anything the app is waiting for. Finds nothing to do on a library that
     // has already been through it.
+    music_player_scanner::spawn_key_and_bpm_analysis(db.clone());
     music_player_scanner::spawn_fingerprint_and_identify(db);
 }
 
@@ -272,6 +273,7 @@ async fn periodic_scan_music_library() {
         if let Err(e) = music_player_scanner::refresh_music_library(false, db.clone()).await {
             tracing::error!("periodic library scan failed: {e}");
         }
+        music_player_scanner::spawn_key_and_bpm_analysis(db.clone());
         music_player_scanner::spawn_fingerprint_and_identify(db);
     }
 }

@@ -25,7 +25,9 @@ pub async fn auto_scan_music_library(db: Database) {
     // refresh: a library that has never been fingerprinted would otherwise sit
     // unidentified for however long `library_refresh_interval` is. It finds
     // nothing to do on a library that is already through it, so starting it
-    // every time costs a query.
+    // every time costs a query. The key pass likewise: it only has work after
+    // a migration cleared keys or new files arrived.
+    music_player_scanner::spawn_key_and_bpm_analysis(db.clone());
     music_player_scanner::spawn_fingerprint_and_identify(db);
 }
 
